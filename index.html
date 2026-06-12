@@ -3,7 +3,7 @@
 <head>
 <!--
   DAFTAR — Telegram Mini App
-  Shaxsiy yordamchi: Qarz hisobi + Vazifalar + Maqsadlar
+  Shaxsiy yordamchi: Qarz hisobi + Vazifalar + Maqsadlar + Jamg'arma
 
   - Oddiy web ilova (HTML/CSS/JS), Telegram ichida WebApp sifatida ochiladi.
   - Ma'lumotlar Telegram CloudStorage'da saqlanadi (backend SHART EMAS).
@@ -21,21 +21,20 @@
 <style>
   /* ===================== TOKENS ===================== */
   :root{
-    /* Palette — iliq "daftar qog'ozi" + semantik ranglar */
-    --bg:        #F1EDE3;   /* parchment fon */
+    --bg:        #F1EDE3;
     --surface:   #FFFFFF;
     --surface-2: #FAF7F0;
-    --ink:       #211E1A;   /* iliq qora — sarlavha & asosiy tugma */
+    --ink:       #211E1A;
     --ink-soft:  #4A463F;
     --muted:     #837B6E;
     --line:      #E7E0D2;
     --line-2:    #EFEADF;
 
-    --pos:   #0F7B5F;       /* "menga qarzdor" / olinadigan */
+    --pos:   #0F7B5F;
     --pos-bg:#E2F0EB;
-    --neg:   #C24A33;       /* "men qarzdorman" / beriladigan */
+    --neg:   #C24A33;
     --neg-bg:#F7E7E1;
-    --gold:  #C98A2B;       /* maqsad/urg'u */
+    --gold:  #C98A2B;
     --gold-bg:#F8EFDC;
 
     --radius:   22px;
@@ -63,7 +62,7 @@
     -webkit-font-smoothing:antialiased;
   }
   button{ font:inherit; color:inherit; cursor:pointer; border:none; background:none; }
-  input{ font:inherit; color:inherit; }
+  input,select{ font:inherit; color:inherit; }
   ::selection{ background:#D9CFB8; }
 
   /* ===================== PHONE FRAME (ko'rgazma) ===================== */
@@ -77,7 +76,6 @@
     display:flex; flex-direction:column;
   }
 
-  /* Status bar (kosmetik) */
   .status{
     flex:none; height:44px; padding:0 22px;
     display:flex; align-items:center; justify-content:space-between;
@@ -90,7 +88,6 @@
   .status .bars i:nth-child(1){ height:4px } .status .bars i:nth-child(2){ height:6px }
   .status .bars i:nth-child(3){ height:8px } .status .bars i:nth-child(4){ height:11px }
 
-  /* Telegram header (kosmetik — haqiqiyni Telegram chizadi) */
   .tg-head{
     flex:none; height:48px; padding:0 14px;
     display:flex; align-items:center; gap:10px;
@@ -108,7 +105,7 @@
   .tg-head .icon-btn{ width:30px; height:30px; display:grid; place-items:center; color:var(--ink-soft); border-radius:8px; }
   .tg-head .icon-btn:active{ background:var(--line-2); }
 
-  /* ===== Telegram ichida ishlaganda: kosmetik chrome yashiriladi, to'liq ekran ===== */
+  /* ===== Telegram ichida: kosmetik chrome yashiriladi, to'liq ekran ===== */
   body.in-telegram{ padding:0; background:var(--bg); }
   body.in-telegram .phone{ width:100%; height:100dvh; max-width:520px; border-radius:0; box-shadow:none; }
   body.in-telegram .status,
@@ -127,17 +124,14 @@
   .screen.active{ display:block; }
   @keyframes rise{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
 
-  /* ---- Headings ---- */
   .greet{ font-family:var(--ff-display); font-weight:700; font-size:24px; letter-spacing:-.02em; }
   .subgreet{ color:var(--muted); font-size:13.5px; margin-top:2px; }
   .h-title{ font-family:var(--ff-display); font-weight:700; font-size:21px; letter-spacing:-.02em; }
   .sec-title{ font-family:var(--ff-display); font-weight:700; font-size:15.5px; letter-spacing:-.01em; margin:0 2px 10px; }
   .row-between{ display:flex; align-items:center; justify-content:space-between; }
 
-  /* ---- Cards ---- */
   .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
 
-  /* ===== HERO: balans halqasi (signature) ===== */
   .hero{ padding:20px; border-radius:var(--radius-lg); }
   .hero .ring-wrap{ display:flex; gap:18px; align-items:center; }
   .ring{ width:128px; height:128px; flex:none; position:relative; }
@@ -148,16 +142,16 @@
   }
   .ring .center small{ font-size:10.5px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
   .ring .center b{ font-family:var(--ff-display); font-weight:700; font-size:19px; line-height:1.1; margin-top:1px; }
-  .ring .center b.pos{ color:var(--pos); } .ring .center b.neg{ color:var(--neg); }
+  .ring .center b.pos{ color:var(--pos); } .ring .center b.neg{ color:var(--neg); } .ring .center b.gold{ color:var(--gold); }
+  .ring .center em{ font-size:11px; color:var(--muted); font-style:normal; margin-top:3px; }
 
   .legend{ flex:1; display:flex; flex-direction:column; gap:14px; }
   .legend .lg .lab{ display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--muted); font-weight:500; }
   .legend .lg .dot{ width:9px; height:9px; border-radius:3px; }
   .legend .lg .val{ font-family:var(--ff-display); font-weight:700; font-size:17.5px; margin-top:1px; letter-spacing:-.01em; }
   .dot.pos{ background:var(--pos); } .dot.neg{ background:var(--neg); }
-  .val.pos{ color:var(--pos); } .val.neg{ color:var(--neg); }
+  .val.pos{ color:var(--pos); } .val.neg{ color:var(--neg); } .val.gold{ color:var(--gold); }
 
-  /* ===== Quick stat cards ===== */
   .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
   .stat{ padding:15px; border-radius:var(--radius); }
   .stat .ico{ width:34px; height:34px; border-radius:11px; display:grid; place-items:center; margin-bottom:11px; }
@@ -167,7 +161,6 @@
   .ico.tint-pos{ background:var(--pos-bg); color:var(--pos); }
   .ico.tint-ink{ background:#EDE8DD; color:var(--ink); }
 
-  /* ===== Activity list ===== */
   .act{ display:flex; align-items:center; gap:12px; padding:13px 14px; }
   .act + .act{ border-top:1px solid var(--line-2); }
   .act .ai{ width:38px; height:38px; border-radius:12px; flex:none; display:grid; place-items:center; font-size:17px; }
@@ -176,7 +169,6 @@
   .act .at span{ font-size:12px; color:var(--muted); }
   .act .amt{ font-family:var(--ff-display); font-weight:700; font-size:14.5px; white-space:nowrap; }
 
-  /* ===== Buttons ===== */
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
     height:50px; padding:0 18px; border-radius:16px;
@@ -190,12 +182,10 @@
 
   .quick-row{ display:flex; gap:10px; margin-top:16px; }
 
-  /* ===== Segmented control ===== */
   .seg{ display:flex; background:#EAE4D7; border-radius:14px; padding:4px; gap:4px; }
   .seg button{ flex:1; height:38px; border-radius:10px; font-size:13.5px; font-weight:600; color:var(--muted); transition:.18s; }
   .seg button.on{ background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
 
-  /* ===== Debt rows ===== */
   .debt{ display:flex; align-items:center; gap:13px; padding:14px; }
   .debt + .debt{ border-top:1px solid var(--line-2); }
   .debt .ava{ width:42px; height:42px; border-radius:14px; flex:none; display:grid; place-items:center; font-family:var(--ff-display); font-weight:700; font-size:16px; color:#fff; }
@@ -218,7 +208,6 @@
   .empty b{ display:block; color:var(--ink); font-family:var(--ff-display); font-size:16px; margin-bottom:4px; }
   .empty p{ font-size:13px; }
 
-  /* ===== Tasks ===== */
   .quick-add{ display:flex; gap:10px; margin-bottom:14px; }
   .quick-add input{ flex:1; height:48px; border-radius:14px; border:1px solid var(--line); background:var(--surface); padding:0 15px; font-size:14.5px; outline:none; }
   .quick-add input:focus{ border-color:var(--ink); }
@@ -237,7 +226,6 @@
   .task .del{ width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:var(--muted); flex:none; }
   .task .del:active{ background:var(--neg-bg); color:var(--neg); }
 
-  /* ===== Goals ===== */
   .goal{ padding:16px; margin-bottom:12px; }
   .goal .gt{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:13px; }
   .goal .gt b{ font-family:var(--ff-display); font-weight:700; font-size:15.5px; letter-spacing:-.01em; line-height:1.25; }
@@ -252,7 +240,33 @@
   .step-btn:active{ transform:scale(.9); }
   .step-btn.minus{ background:var(--surface-2); color:var(--muted); border:1px solid var(--line); }
 
-  /* ===== Profile ===== */
+  /* ===== Jamg'arma (Savings) ===== */
+  .jar{ padding:16px; margin-bottom:12px; }
+  .jar .jt{ display:flex; align-items:center; gap:12px; margin-bottom:13px; }
+  .jar .emo{ width:42px; height:42px; border-radius:13px; background:var(--gold-bg); display:grid; place-items:center; font-size:21px; flex:none; }
+  .jar .nm{ flex:1; min-width:0; }
+  .jar .nm b{ font-family:var(--ff-display); font-weight:700; font-size:15.5px; letter-spacing:-.01em; display:block; }
+  .jar .nm span{ font-size:11.5px; color:var(--muted); }
+  .jar .jpct{ font-family:var(--ff-display); font-weight:700; font-size:19px; color:var(--gold); flex:none; }
+  .jar .jb{ display:flex; justify-content:space-between; align-items:center; margin-top:12px; }
+  .jar .jb small{ font-size:12.5px; color:var(--ink-soft); font-weight:500; }
+  .jar .jb small b{ font-weight:700; }
+  .add-btn{ height:36px; padding:0 14px; border-radius:11px; background:var(--ink); color:#fff; font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:6px; }
+  .add-btn:active{ transform:scale(.96); }
+  .sdep{ display:flex; align-items:center; gap:12px; padding:13px 14px; }
+  .sdep + .sdep{ border-top:1px solid var(--line-2); }
+  .sdep .di{ width:38px; height:38px; border-radius:12px; flex:none; display:grid; place-items:center; font-size:17px; background:var(--gold-bg); }
+  .sdep .dt{ flex:1; min-width:0; }
+  .sdep .dt b{ font-size:14px; font-weight:600; display:block; }
+  .sdep .dt span{ font-size:12px; color:var(--muted); }
+  .sdep .amt{ font-family:var(--ff-display); font-weight:700; font-size:14.5px; color:var(--pos); white-space:nowrap; }
+  .chips{ display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{ height:42px; min-width:42px; padding:0 6px; border-radius:12px; border:1.5px solid var(--line); background:var(--surface-2); font-size:20px; display:inline-flex; align-items:center; justify-content:center; }
+  .chip.on{ border-color:var(--gold); background:var(--gold-bg); }
+  .seg-amt{ display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+  .seg-amt button{ flex:1; height:40px; border-radius:11px; border:1px solid var(--line); background:var(--surface-2); font-size:13px; font-weight:600; color:var(--ink-soft); }
+  .seg-amt button:active{ background:var(--gold-bg); border-color:var(--gold); color:var(--gold); }
+
   .pf-head{ display:flex; flex-direction:column; align-items:center; padding:24px 20px; text-align:center; }
   .pf-ava{ width:78px; height:78px; border-radius:26px; background:linear-gradient(135deg,var(--ink),#4a463f); color:#fff; display:grid; place-items:center; font-family:var(--ff-display); font-weight:700; font-size:30px; margin-bottom:13px; }
   .pf-head b{ font-family:var(--ff-display); font-weight:700; font-size:20px; }
@@ -269,7 +283,6 @@
   .mrow .ml{ flex:1; font-size:14.5px; font-weight:500; }
   .mrow .mc{ color:var(--muted); font-size:13px; }
 
-  /* ===== FAB ===== */
   .fab{
     position:absolute; right:18px; bottom:90px; z-index:30;
     width:56px; height:56px; border-radius:19px;
@@ -279,19 +292,17 @@
   }
   .fab:active{ transform:scale(.9) rotate(90deg); }
 
-  /* ===== Bottom nav ===== */
   .tabbar{
-    flex:none; height:72px; padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+    flex:none; height:72px; padding:8px 6px calc(8px + env(safe-area-inset-bottom));
     display:flex; background:var(--surface); border-top:1px solid var(--line);
     box-shadow:var(--shadow-up);
   }
   .tab{ position:relative; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:var(--muted); border-radius:14px; transition:.15s; }
   .tab.on{ color:var(--ink); }
-  .tab svg{ width:23px; height:23px; }
-  .tab span{ font-size:10.5px; font-weight:600; }
+  .tab svg{ width:22px; height:22px; }
+  .tab span{ font-size:10px; font-weight:600; }
   .tab .badge{ position:absolute; top:6px; left:50%; margin-left:3px; background:var(--neg); color:#fff; font-size:9px; font-weight:700; min-width:16px; height:16px; border-radius:9px; display:grid; place-items:center; padding:0 4px; }
 
-  /* ===== Bottom sheet ===== */
   .overlay{ position:absolute; inset:0; background:rgba(20,17,14,.42); opacity:0; pointer-events:none; transition:opacity .25s; z-index:40; }
   .overlay.show{ opacity:1; pointer-events:auto; }
   .sheet{
@@ -308,8 +319,8 @@
   .sheet h3{ font-family:var(--ff-display); font-weight:700; font-size:19px; margin-bottom:16px; letter-spacing:-.01em; }
   .field{ margin-bottom:14px; }
   .field label{ display:block; font-size:12.5px; font-weight:600; color:var(--ink-soft); margin-bottom:7px; }
-  .field input{ width:100%; height:50px; border-radius:14px; border:1px solid var(--line); background:var(--surface-2); padding:0 15px; font-size:15px; outline:none; transition:.15s; }
-  .field input:focus{ border-color:var(--ink); background:var(--surface); }
+  .field input, .field select{ width:100%; height:50px; border-radius:14px; border:1px solid var(--line); background:var(--surface-2); padding:0 15px; font-size:15px; outline:none; transition:.15s; }
+  .field input:focus, .field select:focus{ border-color:var(--ink); background:var(--surface); }
   .field input.amount{ font-family:var(--ff-display); font-weight:700; font-size:20px; }
   .dir-toggle{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
   .dir-toggle button{ height:58px; border-radius:15px; border:1.5px solid var(--line); background:var(--surface-2); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:13px; font-weight:600; color:var(--muted); transition:.15s; }
@@ -317,16 +328,11 @@
   .dir-toggle button.on.in{ border-color:var(--pos); background:var(--pos-bg); color:var(--pos); }
   .dir-toggle button.on.out{ border-color:var(--neg); background:var(--neg-bg); color:var(--neg); }
 
-  /* Toast */
   .toast{ position:absolute; left:50%; bottom:96px; transform:translate(-50%,20px); z-index:60; background:var(--ink); color:#fff; padding:12px 18px; border-radius:14px; font-size:13.5px; font-weight:500; opacity:0; pointer-events:none; transition:.3s; box-shadow:0 10px 30px -8px rgba(0,0,0,.5); display:flex; align-items:center; gap:8px; }
   .toast.show{ opacity:1; transform:translate(-50%,0); }
 
-  /* a11y */
   :focus-visible{ outline:2.5px solid var(--gold); outline-offset:2px; }
-  @media (prefers-reduced-motion:reduce){
-    *{ animation:none !important; transition:none !important; }
-  }
-  /* Full-bleed kichik ekranlarda */
+  @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } }
   @media (max-width:440px){
     body{ padding:0; }
     .phone{ width:100vw; height:100dvh; border-radius:0; box-shadow:none; }
@@ -336,7 +342,6 @@
 <body>
 
 <div class="phone">
-  <!-- Status bar (kosmetik) -->
   <div class="status">
     <span id="clock">9:41</span>
     <div class="dots">
@@ -346,7 +351,6 @@
     </div>
   </div>
 
-  <!-- Telegram header (kosmetik — Telegram o'zi chizadi) -->
   <div class="tg-head">
     <div class="avatar">D</div>
     <div class="meta"><b>Daftar</b><span>mini app</span></div>
@@ -364,7 +368,6 @@
           <div class="subgreet" id="homeDate">Bugun</div>
         </div>
 
-        <!-- SIGNATURE: balans halqasi -->
         <div class="card hero">
           <div class="row-between" style="margin-bottom:16px">
             <span class="sec-title" style="margin:0">Qarz balansi</span>
@@ -395,7 +398,6 @@
           </div>
         </div>
 
-        <!-- Quick stats -->
         <div class="stat-grid">
           <button class="card stat" onclick="go('plans'); setPlanTab('tasks')" style="text-align:left">
             <div class="ico tint-ink"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3 3 7-7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -408,6 +410,18 @@
             <div class="lbl">Faol maqsad</div>
           </button>
         </div>
+
+        <!-- Jamg'arma xulosasi -->
+        <button class="card" onclick="go('savings')" style="width:100%; text-align:left; padding:15px; margin-top:12px; display:flex; align-items:center; gap:13px">
+          <div style="width:40px; height:40px; border-radius:13px; background:var(--gold-bg); color:var(--gold); display:grid; place-items:center; font-size:20px; flex:none">🐖</div>
+          <div style="flex:1; min-width:0">
+            <div style="display:flex; justify-content:space-between; align-items:baseline">
+              <span style="font-size:13px; color:var(--muted); font-weight:500">Jamg'arma</span>
+              <b id="homeSavTotal" style="font-family:var(--ff-display); font-size:16px; letter-spacing:-.01em">0</b>
+            </div>
+            <div class="progress" style="margin-top:9px"><i id="homeSavBar" style="width:0%"></i></div>
+          </div>
+        </button>
 
         <!-- Recent -->
         <div style="margin-top:24px">
@@ -450,6 +464,50 @@
         <div id="closedWrap" style="margin-top:16px"></div>
       </section>
 
+      <!-- ===================== JAMG'ARMA ===================== -->
+      <section class="screen" data-screen="savings">
+        <div class="h-title" style="margin-bottom:16px">Jamg'arma</div>
+
+        <div class="card hero" style="margin-bottom:22px">
+          <div class="ring-wrap">
+            <div class="ring">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line-2)" stroke-width="12"/>
+                <circle id="savArc" cx="60" cy="60" r="52" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 999"/>
+              </svg>
+              <div class="center">
+                <small>Jami</small>
+                <b id="savTotal" class="gold">0</b>
+                <em id="savPct">0%</em>
+              </div>
+            </div>
+            <div class="legend">
+              <div class="lg">
+                <div class="lab">Maqsadgacha qoldi</div>
+                <div class="val gold" id="savRemain">0</div>
+              </div>
+              <div class="lg">
+                <div class="lab">Jamg'armalar</div>
+                <div class="val pos" id="savCount">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-title">Jamg'armalarim</div>
+        <div id="jarList"></div>
+
+        <div style="margin-top:22px">
+          <div class="sec-title">So'nggi qo'shimchalar</div>
+          <div class="card" id="depList"></div>
+        </div>
+
+        <div class="quick-row">
+          <button class="btn" onclick="openDeposit()"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Pul qo'shish</button>
+          <button class="btn ghost" onclick="openNewJar()">Yangi jamg'arma</button>
+        </div>
+      </section>
+
       <!-- ===================== REJALAR ===================== -->
       <section class="screen" data-screen="plans">
         <div class="h-title" style="margin-bottom:16px">Rejalar</div>
@@ -458,7 +516,6 @@
           <button data-pt="goals" onclick="setPlanTab('goals')">Maqsadlar</button>
         </div>
 
-        <!-- Vazifalar -->
         <div id="tasksPane">
           <div class="quick-add">
             <input id="quickTask" placeholder="Yangi vazifa qo'shish…" onkeydown="if(event.key==='Enter')addTask()">
@@ -467,7 +524,6 @@
           <div id="taskGroups"></div>
         </div>
 
-        <!-- Maqsadlar -->
         <div id="goalsPane" style="display:none">
           <div id="goalList"></div>
         </div>
@@ -507,17 +563,15 @@
           </button>
         </div>
 
-        <p style="text-align:center; color:var(--muted); font-size:12px; margin-top:18px">Daftar · v1.0</p>
+        <p style="text-align:center; color:var(--muted); font-size:12px; margin-top:18px">Daftar · v1.1</p>
       </section>
 
     </div>
 
-    <!-- FAB -->
     <button class="fab" id="fab" onclick="fabAction()" aria-label="Qo'shish">
       <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </button>
 
-    <!-- Bottom nav -->
     <nav class="tabbar">
       <button class="tab on" data-tab="home" onclick="go('home')">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 11l8-6.5 8 6.5M6 9.5V19h12V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -527,6 +581,10 @@
         <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M16 14.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span>Qarz</span>
         <i class="badge" id="navBadge" style="display:none">0</i>
+      </button>
+      <button class="tab" data-tab="savings" onclick="go('savings')">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 9h13a3 3 0 013 3v4a3 3 0 01-3 3H6a3 3 0 01-3-3V7a2 2 0 012-2h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="14" r="1.4" fill="currentColor"/></svg>
+        <span>Jamg'arma</span>
       </button>
       <button class="tab" data-tab="plans" onclick="go('plans')">
         <svg viewBox="0 0 24 24" fill="none"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3.5 6l1 1 1.5-2M3.5 12l1 1 1.5-2M3.5 18l1 1 1.5-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -541,7 +599,6 @@
     <div class="toast" id="toast"></div>
   </div>
 
-  <!-- Bottom sheets -->
   <div class="overlay" id="overlay" onclick="closeSheet()"></div>
 
   <!-- Qarz qo'shish -->
@@ -567,6 +624,30 @@
     <div class="field"><label>Birlik (ixtiyoriy)</label><input id="gUnit" placeholder="kitob / kg / so'm"></div>
     <button class="btn" onclick="saveGoal()" style="margin-top:6px">Qo'shish</button>
   </div>
+
+  <!-- Pul qo'shish (jamg'arma) -->
+  <div class="sheet" id="depSheet">
+    <div class="grip"></div>
+    <h3>Pul qo'shish</h3>
+    <div class="field"><label>Qaysi jamg'armaga</label><select id="depJar"></select></div>
+    <div class="field"><label>Summa</label><input class="amount" id="depAmount" inputmode="numeric" placeholder="0 so'm"></div>
+    <div class="seg-amt">
+      <button onclick="quickAmt(100000)">+100 000</button>
+      <button onclick="quickAmt(500000)">+500 000</button>
+      <button onclick="quickAmt(1000000)">+1 000 000</button>
+    </div>
+    <button class="btn" onclick="saveDeposit()">Qo'shish</button>
+  </div>
+
+  <!-- Yangi jamg'arma -->
+  <div class="sheet" id="jarSheet">
+    <div class="grip"></div>
+    <h3>Yangi jamg'arma</h3>
+    <div class="field"><label>Belgi tanlang</label><div class="chips" id="emojiChips"></div></div>
+    <div class="field"><label>Nomi</label><input id="jarName" placeholder="Masalan: Mashina uchun"></div>
+    <div class="field"><label>Maqsad summasi</label><input class="amount" id="jarTarget" inputmode="numeric" placeholder="0 so'm"></div>
+    <button class="btn" onclick="saveJar()">Yaratish</button>
+  </div>
 </div>
 
 <script>
@@ -579,7 +660,7 @@ if (tg){
   tg.ready();
   tg.expand();
   try{ tg.setHeaderColor('#F1EDE3'); tg.setBackgroundColor('#F1EDE3'); }catch(e){}
-  document.body.classList.add('in-telegram');   // kosmetik ramkani yashirish
+  document.body.classList.add('in-telegram');
 
   const u = tg.initDataUnsafe?.user;
   if (u){
@@ -592,8 +673,6 @@ if (tg){
 }
 
 /* ======================= STORAGE (CloudStorage → localStorage) ======================= */
-/*  Telegram ichida: tg.CloudStorage (har foydalanuvchida alohida, telefonlar orasida sinxron)
-    Brauzerda test: localStorage (zaxira yo'l)                                              */
 const Store = {
   get(key){
     return new Promise((resolve) => {
@@ -624,10 +703,10 @@ const Store = {
   }
 };
 
-const K = { debts:'daftar_debts', tasks:'daftar_tasks', goals:'daftar_goals' };
+const K = { debts:'daftar_debts', tasks:'daftar_tasks', goals:'daftar_goals', jars:'daftar_jars', deps:'daftar_deps' };
 
 /* ======================= STATE ======================= */
-const state = { debts:[], tasks:[], goals:[] };
+const state = { debts:[], tasks:[], goals:[], jars:[], deps:[] };
 
 /* Brauzerda ilk marta ochilganda ko'rgazma uchun demo (haqiqiy Telegram'da bo'sh boshlanadi) */
 const DEMO = {
@@ -643,27 +722,40 @@ const DEMO = {
   ],
   goals: [
     { id:1, title:'10 ta kitob o\'qish', current:6, target:10, unit:'kitob' },
-    { id:2, title:'5 000 000 so\'m jamg\'arish', current:3200000, target:5000000, unit:'so\'m' },
+    { id:2, title:'Ingliz tili', current:40, target:100, unit:'%' },
+  ],
+  jars: [
+    { id:1, emo:'🚗', name:'Mashina uchun', saved:4200000, target:30000000 },
+    { id:2, emo:'✈️', name:'Sayohat',       saved:2150000, target:8000000 },
+    { id:3, emo:'🛟', name:'Zaxira fond',   saved:1500000, target:5000000 },
+  ],
+  deps: [
+    { jar:1, emo:'🚗', name:'Mashina uchun', amount:500000,  date:'2026-06-10' },
+    { jar:2, emo:'✈️', name:'Sayohat',       amount:300000,  date:'2026-06-08' },
+    { jar:1, emo:'🚗', name:'Mashina uchun', amount:1000000, date:'2026-06-01' },
   ],
 };
 
 const newId = () => Date.now() + Math.floor(Math.random()*1000);
 
 async function loadState(){
-  const [d, t, g] = await Promise.all([Store.get(K.debts), Store.get(K.tasks), Store.get(K.goals)]);
-  if (d===null && t===null && g===null && !tg){
-    Object.assign(state, JSON.parse(JSON.stringify(DEMO)));   // brauzer preview
+  const [d, t, g, j, p] = await Promise.all([
+    Store.get(K.debts), Store.get(K.tasks), Store.get(K.goals), Store.get(K.jars), Store.get(K.deps)
+  ]);
+  if (d===null && t===null && g===null && j===null && p===null && !tg){
+    Object.assign(state, JSON.parse(JSON.stringify(DEMO)));
     return;
   }
   try{ state.debts = d ? JSON.parse(d) : []; }catch(e){ state.debts = []; }
   try{ state.tasks = t ? JSON.parse(t) : []; }catch(e){ state.tasks = []; }
   try{ state.goals = g ? JSON.parse(g) : []; }catch(e){ state.goals = []; }
+  try{ state.jars  = j ? JSON.parse(j) : []; }catch(e){ state.jars  = []; }
+  try{ state.deps  = p ? JSON.parse(p) : []; }catch(e){ state.deps  = []; }
 }
 
-/* Debounce bilan saqlash — faqat o'zgargan ro'yxat yoziladi */
 const _saveTimers = {};
 function save(kind){
-  const map = { debts:K.debts, tasks:K.tasks, goals:K.goals };
+  const map = { debts:K.debts, tasks:K.tasks, goals:K.goals, jars:K.jars, deps:K.deps };
   const key = map[kind];
   clearTimeout(_saveTimers[kind]);
   _saveTimers[kind] = setTimeout(() => { Store.set(key, JSON.stringify(state[kind])); }, 300);
@@ -693,12 +785,13 @@ function go(screen){
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.dataset.screen===screen));
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab===screen));
   $('#scroll').scrollTop = 0;
-  $('#fab').style.display = (screen==='debts' || screen==='plans') ? 'grid' : 'none';
+  $('#fab').style.display = (screen==='debts' || screen==='plans' || screen==='savings') ? 'grid' : 'none';
   haptic('light');
 }
 
 function fabAction(){
   if (current==='debts') openDebtSheet();
+  else if (current==='savings') openDeposit();
   else if (current==='plans'){
     if (planTab==='goals') openGoalSheet();
     else focusQuickAdd();
@@ -739,13 +832,19 @@ function renderHome(){
   $('#statTasks').textContent = state.tasks.filter(t=>!t.done).length;
   $('#statGoals').textContent = state.goals.length;
 
+  // Jamg'arma xulosasi
+  const savTotal  = state.jars.reduce((a,j)=>a+j.saved,0);
+  const savTarget = state.jars.reduce((a,j)=>a+j.target,0) || 1;
+  $('#homeSavTotal').textContent = fmtSom(savTotal);
+  $('#homeSavBar').style.width = Math.min(100, Math.round(savTotal/savTarget*100)) + '%';
+
   const acts = [];
   const lastIn = openDebts.find(d=>d.dir==='in');
   if (lastIn) acts.push({ico:'📥', bg:'var(--pos-bg)', t:lastIn.name+' qarzdor', s:fmtDate(lastIn.date)+(lastIn.note?' · '+lastIn.note:''), amt:'+'+fmt(lastIn.amount), cls:'pos'});
   const lastOut = openDebts.find(d=>d.dir==='out');
   if (lastOut) acts.push({ico:'📤', bg:'var(--neg-bg)', t:lastOut.name+'ga qarzim', s:fmtDate(lastOut.date)+(lastOut.note?' · '+lastOut.note:''), amt:'−'+fmt(lastOut.amount), cls:'neg'});
-  const doneTask = state.tasks.find(t=>t.done);
-  if (doneTask) acts.push({ico:'✅', bg:'var(--pos-bg)', t:doneTask.title, s:'Bajarildi', amt:'', cls:''});
+  const lastDep = state.deps[0];
+  if (lastDep) acts.push({ico:'🐖', bg:'var(--gold-bg)', t:lastDep.name+' — jamg\'arma', s:fmtDate(lastDep.date), amt:'+'+fmt(lastDep.amount), cls:'pos'});
   const g = state.goals[0];
   if (g) acts.push({ico:'🎯', bg:'var(--gold-bg)', t:g.title, s:Math.round(g.current/g.target*100)+'% bajarildi', amt:'', cls:''});
 
@@ -918,6 +1017,97 @@ function bumpGoal(id, sign){
   renderAll();
 }
 
+/* ======================= SAVINGS (Jamg'arma) ======================= */
+const EMOJIS = ['🚗','✈️','🏠','📱','🎓','💍','🛟','🎁','💻','🏖️'];
+let pickedEmoji = EMOJIS[0];
+
+function renderSavings(){
+  const totalSaved  = state.jars.reduce((a,j)=>a+j.saved,0);
+  const totalTarget = state.jars.reduce((a,j)=>a+j.target,0) || 1;
+  const pct = Math.min(100, Math.round(totalSaved/totalTarget*100));
+  $('#savTotal').textContent  = fmt(totalSaved);
+  $('#savPct').textContent    = pct+'%';
+  $('#savRemain').textContent = fmtSom(Math.max(0, totalTarget-totalSaved));
+  $('#savCount').textContent  = state.jars.length;
+
+  const C = 2*Math.PI*52, arc = $('#savArc');
+  setTimeout(()=>{
+    arc.style.transition = 'stroke-dasharray .8s cubic-bezier(.22,.61,.36,1)';
+    const len = pct/100*C;
+    arc.setAttribute('stroke-dasharray', `${len} ${C-len}`);
+  }, 60);
+
+  $('#jarList').innerHTML = state.jars.length ? state.jars.map(j=>{
+    const p = Math.min(100, Math.round(j.saved/j.target*100));
+    return `<div class="card jar">
+      <div class="jt">
+        <div class="emo">${j.emo}</div>
+        <div class="nm"><b>${esc(j.name)}</b><span>${fmtSom(j.target)} maqsad</span></div>
+        <div class="jpct">${p}%</div>
+      </div>
+      <div class="progress"><i style="width:${p}%"></i></div>
+      <div class="jb">
+        <small><b>${fmt(j.saved)}</b> / ${fmt(j.target)} so'm</small>
+        <button class="add-btn" onclick="openDeposit(${j.id})"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Qo'shish</button>
+      </div>
+    </div>`;
+  }).join('') : `<div class="card"><div class="empty"><div class="e-ico">🐖</div><b>Jamg'arma yo'q</b><p>Pastdagi tugma bilan yarating</p></div></div>`;
+
+  $('#depList').innerHTML = state.deps.length ? state.deps.slice(0,8).map(d=>`
+    <div class="sdep">
+      <div class="di">${d.emo}</div>
+      <div class="dt"><b>${esc(d.name)}</b><span>${fmtDate(d.date)}</span></div>
+      <div class="amt">+${fmt(d.amount)}</div>
+    </div>`).join('') : `<div class="empty" style="padding:28px 24px"><b>Hali qo'shimcha yo'q</b></div>`;
+}
+
+function openDeposit(jarId){
+  if (!state.jars.length){ showToast('Avval jamg\'arma yarating','!'); openNewJar(); return; }
+  const sel = $('#depJar');
+  sel.innerHTML = state.jars.map(j=>`<option value="${j.id}">${j.emo} ${esc(j.name)}</option>`).join('');
+  if (jarId) sel.value = jarId;
+  $('#depAmount').value = '';
+  openSheet('depSheet');
+}
+function quickAmt(n){
+  const inp = $('#depAmount');
+  inp.value = (parseInt((inp.value||'').replace(/\D/g,''),10)||0) + n;
+  haptic('light');
+}
+function saveDeposit(){
+  const jarId  = parseInt($('#depJar').value,10);
+  const amount = parseInt(($('#depAmount').value||'').replace(/\D/g,''),10);
+  const j = state.jars.find(x=>x.id===jarId);
+  if (!amount || !j){ showToast('Summani kiriting','!'); haptic('rigid'); return; }
+  j.saved += amount;
+  state.deps.unshift({ jar:j.id, emo:j.emo, name:j.name, amount, date:new Date().toISOString().slice(0,10) });
+  if (state.deps.length > 50) state.deps = state.deps.slice(0,50);   // CloudStorage hajmi uchun cheklov
+  closeSheet(); notify('success');
+  if (j.saved>=j.target) showToast(`"${j.name}" — maqsad bajarildi! 🎉`,'🎉');
+  else showToast(`+${fmtSom(amount)} qo'shildi`);
+  save('jars'); save('deps');
+  renderAll();
+}
+function openNewJar(){
+  pickedEmoji = EMOJIS[0];
+  $('#emojiChips').innerHTML = EMOJIS.map((e,i)=>`<button class="chip ${i===0?'on':''}" onclick="pickEmoji('${e}',this)">${e}</button>`).join('');
+  $('#jarName').value=''; $('#jarTarget').value='';
+  openSheet('jarSheet');
+}
+function pickEmoji(e, el){
+  pickedEmoji = e;
+  document.querySelectorAll('#emojiChips .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on'); haptic('light');
+}
+function saveJar(){
+  const name = $('#jarName').value.trim();
+  const target = parseInt(($('#jarTarget').value||'').replace(/\D/g,''),10);
+  if (!name || !target){ showToast('Nom va maqsadni kiriting','!'); haptic('rigid'); return; }
+  state.jars.push({ id:newId(), emo:pickedEmoji, name, saved:0, target });
+  closeSheet(); notify('success'); showToast('Jamg\'arma yaratildi 🐖');
+  save('jars'); renderAll();
+}
+
 /* ======================= PROFILE ======================= */
 function renderProfile(){
   $('#pfClosed').textContent = state.debts.filter(d=>d.status==='closed').length;
@@ -926,11 +1116,10 @@ function renderProfile(){
 }
 
 function exportData(){
-  const data = JSON.stringify({ debts:state.debts, tasks:state.tasks, goals:state.goals }, null, 2);
+  const data = JSON.stringify({ debts:state.debts, tasks:state.tasks, goals:state.goals, jars:state.jars, deps:state.deps }, null, 2);
   if (tg){
-    // Telegram ichida: matnni clipboardga emas, faylsiz — oddiy alert orqali ko'rsatamiz
     showToast('Ma\'lumot konsolga chiqarildi', '📋');
-    try{ tg.showPopup({ title:'Eksport', message:'Ma\'lumotlaringiz nusxa olish uchun pastda.', buttons:[{type:'ok'}] }); }catch(e){}
+    try{ tg.showPopup({ title:'Eksport', message:'Ma\'lumotlaringiz nusxa olish uchun konsolda.', buttons:[{type:'ok'}] }); }catch(e){}
     console.log(data);
   } else {
     const blob = new Blob([data], {type:'application/json'});
@@ -942,8 +1131,8 @@ function exportData(){
 
 async function clearAllData(){
   const doClear = async () => {
-    state.debts = []; state.tasks = []; state.goals = [];
-    await Promise.all([Store.remove(K.debts), Store.remove(K.tasks), Store.remove(K.goals)]);
+    state.debts = []; state.tasks = []; state.goals = []; state.jars = []; state.deps = [];
+    await Promise.all([Store.remove(K.debts), Store.remove(K.tasks), Store.remove(K.goals), Store.remove(K.jars), Store.remove(K.deps)]);
     showToast('Hammasi tozalandi', '🗑️'); notify('warning'); renderAll();
   };
   if (tg?.showConfirm){
@@ -1002,6 +1191,7 @@ function saveGoal(){
 function renderAll(){
   renderHome();
   renderDebts();
+  renderSavings();
   renderTasks();
   renderGoals();
   renderProfile();
@@ -1011,7 +1201,7 @@ function renderAll(){
   else badge.style.display='none';
 }
 
-/* Soat (kosmetik, faqat brauzer ko'rgazmasi uchun) */
+/* Soat (kosmetik) */
 function tickClock(){
   const d = new Date();
   $('#clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0');
